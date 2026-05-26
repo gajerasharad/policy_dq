@@ -1,0 +1,155 @@
+# Sample YAML rule file for orders.csv
+#
+# Covers: required_field, type_check, regex, numeric_range, uniqueness, cross_field.
+# Includes all three severity levels: error, warning, info.
+#
+# Target dataset: sample_data/orders.csv
+# Fields: order_id, customer_id, product_sku, quantity, unit_price,
+#         total_price, order_date, ship_date, status
+
+# ── required_field ──────────────────────────────────────────────────────────
+
+- name: order_id_required
+  type: required_field
+  field: order_id
+  severity: error
+  description: Every order must have an order ID.
+
+- name: customer_id_required
+  type: required_field
+  field: customer_id
+  severity: error
+  description: Every order must be linked to a customer.
+
+- name: product_sku_required
+  type: required_field
+  field: product_sku
+  severity: error
+  description: Every order must reference a product SKU.
+
+- name: ship_date_present
+  type: required_field
+  field: ship_date
+  severity: warning
+  description: Ship date should be populated; missing may indicate an unshipped order.
+
+# ── type_check ──────────────────────────────────────────────────────────────
+
+- name: quantity_integer
+  type: type_check
+  field: quantity
+  severity: error
+  expected_type: integer
+  description: Quantity must be a whole number.
+
+- name: unit_price_float
+  type: type_check
+  field: unit_price
+  severity: error
+  expected_type: float
+  description: Unit price must be a numeric value.
+
+- name: total_price_float
+  type: type_check
+  field: total_price
+  severity: error
+  expected_type: float
+  description: Total price must be a numeric value.
+
+- name: order_date_format
+  type: type_check
+  field: order_date
+  severity: error
+  expected_type: date
+  description: Order date must be a valid ISO 8601 date (YYYY-MM-DD).
+
+- name: ship_date_format
+  type: type_check
+  field: ship_date
+  severity: warning
+  expected_type: date
+  description: Ship date must be a valid ISO 8601 date (YYYY-MM-DD) when present.
+
+# ── regex ────────────────────────────────────────────────────────────────────
+
+- name: order_id_format
+  type: regex
+  field: order_id
+  severity: error
+  pattern: "^ORD-\\d{3}$"
+  description: Order ID must follow the pattern ORD-NNN (e.g. ORD-001).
+
+- name: customer_id_format
+  type: regex
+  field: customer_id
+  severity: warning
+  pattern: "^CUST-\\d{3,}$"
+  description: Customer ID should follow the pattern CUST-NNN (e.g. CUST-101).
+
+- name: product_sku_format
+  type: regex
+  field: product_sku
+  severity: warning
+  pattern: "^[A-Z]{2}-[A-Z0-9]{3}-\\d{3}$"
+  description: Product SKU should follow the pattern XX-XXX-000 (e.g. WK-BLK-001).
+
+- name: order_status_valid
+  type: regex
+  field: status
+  severity: error
+  pattern: "^(pending|shipped|refunded|cancelled)$"
+  description: Status must be one of pending, shipped, refunded, or cancelled.
+
+# ── numeric_range ────────────────────────────────────────────────────────────
+
+- name: quantity_at_least_one
+  type: numeric_range
+  field: quantity
+  severity: error
+  min: 1
+  description: Quantity must be at least 1.
+
+- name: unit_price_positive
+  type: numeric_range
+  field: unit_price
+  severity: error
+  min: 0.01
+  description: Unit price must be greater than zero.
+
+- name: total_price_non_negative
+  type: numeric_range
+  field: total_price
+  severity: error
+  min: 0
+  description: Total price must be zero or greater.
+
+- name: quantity_bulk_warning
+  type: numeric_range
+  field: quantity
+  severity: info
+  max: 100
+  description: Informational — orders with quantity above 100 may need fulfilment review.
+
+# ── uniqueness ───────────────────────────────────────────────────────────────
+
+- name: order_id_unique
+  type: uniqueness
+  field: order_id
+  severity: error
+  description: Order ID must be unique across all records.
+
+# ── cross_field ──────────────────────────────────────────────────────────────
+
+# NOTE: cross_field date comparison is not yet supported — the cross_field
+# validator handles numeric values only. Use type_check + manual review for
+# date ordering until date support is added. See DECISIONS.md item 14.
+
+- name: total_price_gte_unit_price
+  type: cross_field
+  severity: warning
+  field_a: total_price
+  field_b: unit_price
+  operator: ">="
+  description: >
+    Total price should be greater than or equal to unit price
+    (i.e. quantity should be at least 1). Flags potential calculation errors.

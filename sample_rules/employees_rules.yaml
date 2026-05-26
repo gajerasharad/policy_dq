@@ -1,0 +1,125 @@
+# Sample YAML rule file for employees.csv
+#
+# Covers all six rule types: required_field, type_check, regex,
+# numeric_range, uniqueness, cross_field.
+# Includes all three severity levels: error, warning, info.
+#
+# Target dataset: sample_data/employees.csv
+# Fields: id, name, email, age, department, salary, start_date, status
+
+# ── required_field ──────────────────────────────────────────────────────────
+
+- name: employee_name_required
+  type: required_field
+  field: name
+  severity: error
+  description: Every employee record must have a non-empty name.
+
+- name: department_required
+  type: required_field
+  field: department
+  severity: warning
+  description: Department should be populated; missing values will be flagged.
+
+- name: status_required
+  type: required_field
+  field: status
+  severity: info
+  description: Status field is expected; absence is informational only.
+
+# ── type_check ──────────────────────────────────────────────────────────────
+
+- name: employee_id_integer
+  type: type_check
+  field: id
+  severity: error
+  expected_type: integer
+  description: Employee ID must be a whole number.
+
+- name: age_integer
+  type: type_check
+  field: age
+  severity: error
+  expected_type: integer
+  description: Age must be a whole number.
+
+- name: salary_float
+  type: type_check
+  field: salary
+  severity: warning
+  expected_type: float
+  description: Salary should be a numeric value.
+
+- name: start_date_format
+  type: type_check
+  field: start_date
+  severity: error
+  expected_type: date
+  description: Start date must be a valid ISO 8601 date (YYYY-MM-DD).
+
+# ── regex ────────────────────────────────────────────────────────────────────
+
+- name: email_format
+  type: regex
+  field: email
+  severity: error
+  pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+  description: Email must match a basic email address pattern.
+
+- name: status_valid_values
+  type: regex
+  field: status
+  severity: warning
+  pattern: "^(active|inactive)$"
+  description: Status must be either 'active' or 'inactive'.
+
+# ── numeric_range ────────────────────────────────────────────────────────────
+
+- name: age_realistic_range
+  type: numeric_range
+  field: age
+  severity: warning
+  min: 16
+  max: 100
+  description: Age should be between 16 and 100 for an employee.
+
+- name: salary_positive
+  type: numeric_range
+  field: salary
+  severity: error
+  min: 0
+  description: Salary must be a non-negative value.
+
+- name: age_info_range
+  type: numeric_range
+  field: age
+  severity: info
+  min: 18
+  max: 65
+  description: Informational check — age outside typical working range (18–65).
+
+# ── uniqueness ───────────────────────────────────────────────────────────────
+
+- name: employee_id_unique
+  type: uniqueness
+  field: id
+  severity: error
+  description: Employee ID must be unique across all records.
+
+- name: email_unique
+  type: uniqueness
+  field: email
+  severity: warning
+  description: Email addresses should be unique across all employees.
+
+# ── cross_field ──────────────────────────────────────────────────────────────
+
+- name: salary_vs_age_cross_check
+  type: cross_field
+  severity: info
+  field_a: salary
+  field_b: age
+  operator: ">="
+  description: >
+    Informational cross-field check — salary should be >= age
+    (a loose sanity check; violations are informational only).

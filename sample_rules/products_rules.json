@@ -1,0 +1,110 @@
+[
+  {
+    "name": "product_name_required",
+    "type": "required_field",
+    "field": "name",
+    "severity": "error",
+    "description": "Every product must have a non-empty name."
+  },
+  {
+    "name": "sku_required",
+    "type": "required_field",
+    "field": "sku",
+    "severity": "warning",
+    "description": "SKU should be present on every product; missing values are flagged as warnings."
+  },
+  {
+    "name": "category_required",
+    "type": "required_field",
+    "field": "category",
+    "severity": "info",
+    "description": "Category is expected; absence is informational only."
+  },
+  {
+    "name": "price_float",
+    "type": "type_check",
+    "field": "price",
+    "severity": "error",
+    "expected_type": "float",
+    "description": "Price must be a numeric (float) value."
+  },
+  {
+    "name": "stock_quantity_integer",
+    "type": "type_check",
+    "field": "stock_quantity",
+    "severity": "error",
+    "expected_type": "integer",
+    "description": "Stock quantity must be a whole number."
+  },
+  {
+    "name": "created_date_format",
+    "type": "type_check",
+    "field": "created_date",
+    "severity": "warning",
+    "expected_type": "date",
+    "description": "Created date should be a valid ISO 8601 date (YYYY-MM-DD)."
+  },
+  {
+    "name": "sku_format",
+    "type": "regex",
+    "field": "sku",
+    "severity": "error",
+    "pattern": "^[A-Z]{2}-[A-Z0-9]{3}-\\d{3}$",
+    "description": "SKU must follow the pattern XX-XXX-000 (e.g. WK-BLK-001)."
+  },
+  {
+    "name": "product_id_format",
+    "type": "regex",
+    "field": "product_id",
+    "severity": "info",
+    "pattern": "^P\\d{3}$",
+    "description": "Informational check — product ID should follow the pattern P000."
+  },
+  {
+    "name": "price_positive",
+    "type": "numeric_range",
+    "field": "price",
+    "severity": "error",
+    "min": 0.01,
+    "description": "Price must be greater than zero."
+  },
+  {
+    "name": "stock_quantity_non_negative",
+    "type": "numeric_range",
+    "field": "stock_quantity",
+    "severity": "warning",
+    "min": 0,
+    "description": "Stock quantity should be zero or more."
+  },
+  {
+    "name": "price_reasonable_upper_bound",
+    "type": "numeric_range",
+    "field": "price",
+    "severity": "info",
+    "max": 10000,
+    "description": "Informational check — price above 10,000 may indicate a data entry error."
+  },
+  {
+    "name": "sku_unique",
+    "type": "uniqueness",
+    "field": "sku",
+    "severity": "error",
+    "description": "SKU must be unique across all products."
+  },
+  {
+    "name": "product_id_unique",
+    "type": "uniqueness",
+    "field": "product_id",
+    "severity": "warning",
+    "description": "Product ID should be unique across all products."
+  },
+  {
+    "name": "stock_not_exceed_price_ratio",
+    "type": "cross_field",
+    "severity": "info",
+    "field_a": "stock_quantity",
+    "field_b": "price",
+    "operator": ">=",
+    "description": "Informational cross-field check — stock quantity should be >= price (loose sanity check for high-value low-stock items)."
+  }
+]

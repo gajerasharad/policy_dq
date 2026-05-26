@@ -1,0 +1,109 @@
+[
+  {
+    "name": "customer_id_required",
+    "type": "required_field",
+    "field": "customer_id",
+    "severity": "error",
+    "description": "Every customer must have a customer ID."
+  },
+  {
+    "name": "first_name_required",
+    "type": "required_field",
+    "field": "first_name",
+    "severity": "error",
+    "description": "First name must be present and non-empty."
+  },
+  {
+    "name": "email_required",
+    "type": "required_field",
+    "field": "email",
+    "severity": "error",
+    "description": "Email address is required for all customers."
+  },
+  {
+    "name": "customer_id_format",
+    "type": "regex",
+    "field": "customer_id",
+    "severity": "error",
+    "pattern": "^CUST-\\d{3,}$",
+    "description": "Customer ID must follow the pattern CUST-NNN (e.g. CUST-101)."
+  },
+  {
+    "name": "email_format",
+    "type": "regex",
+    "field": "email",
+    "severity": "error",
+    "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+    "description": "Email must be a valid address format."
+  },
+  {
+    "name": "phone_format",
+    "type": "regex",
+    "field": "phone",
+    "severity": "warning",
+    "pattern": "^\\+[1-9]\\d{1,14}$",
+    "description": "Phone number should be in E.164 international format (e.g. +15550101)."
+  },
+  {
+    "name": "country_code_format",
+    "type": "regex",
+    "field": "country_code",
+    "severity": "error",
+    "pattern": "^[A-Z]{2}$",
+    "description": "Country code must be a 2-letter ISO 3166-1 alpha-2 code."
+  },
+  {
+    "name": "account_status_valid",
+    "type": "regex",
+    "field": "account_status",
+    "severity": "error",
+    "pattern": "^(active|inactive|suspended)$",
+    "description": "Account status must be one of: active, inactive, suspended."
+  },
+  {
+    "name": "date_of_birth_format",
+    "type": "type_check",
+    "field": "date_of_birth",
+    "severity": "error",
+    "expected_type": "date",
+    "description": "Date of birth must be a valid ISO 8601 date (YYYY-MM-DD)."
+  },
+  {
+    "name": "credit_limit_float",
+    "type": "type_check",
+    "field": "credit_limit",
+    "severity": "error",
+    "expected_type": "float",
+    "description": "Credit limit must be a numeric value."
+  },
+  {
+    "name": "credit_limit_non_negative",
+    "type": "numeric_range",
+    "field": "credit_limit",
+    "severity": "error",
+    "min": 0,
+    "description": "Credit limit must be zero or greater."
+  },
+  {
+    "name": "credit_limit_reasonable",
+    "type": "numeric_range",
+    "field": "credit_limit",
+    "severity": "warning",
+    "max": 50000,
+    "description": "Credit limit above 50,000 is unusual and should be reviewed."
+  },
+  {
+    "name": "customer_id_unique",
+    "type": "uniqueness",
+    "field": "customer_id",
+    "severity": "error",
+    "description": "Customer ID must be unique across all records."
+  },
+  {
+    "name": "email_unique",
+    "type": "uniqueness",
+    "field": "email",
+    "severity": "warning",
+    "description": "Email addresses should be unique across all customers."
+  }
+]

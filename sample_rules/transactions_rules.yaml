@@ -1,0 +1,139 @@
+# Sample YAML rule file for transactions.csv
+#
+# Covers: required_field, type_check, regex, numeric_range, uniqueness, cross_field.
+# Includes all three severity levels: error, warning, info.
+#
+# Target dataset: sample_data/transactions.csv
+# Fields: txn_id, account_id, txn_type, amount, currency,
+#         balance_before, balance_after, txn_date, is_flagged
+
+# ── required_field ──────────────────────────────────────────────────────────
+
+- name: txn_id_required
+  type: required_field
+  field: txn_id
+  severity: error
+  description: Every transaction must have a transaction ID.
+
+- name: account_id_required
+  type: required_field
+  field: account_id
+  severity: error
+  description: Every transaction must be linked to an account.
+
+- name: txn_type_required
+  type: required_field
+  field: txn_type
+  severity: error
+  description: Transaction type must be present.
+
+# ── type_check ──────────────────────────────────────────────────────────────
+
+- name: amount_float
+  type: type_check
+  field: amount
+  severity: error
+  expected_type: float
+  description: Transaction amount must be a numeric value.
+
+- name: balance_before_float
+  type: type_check
+  field: balance_before
+  severity: error
+  expected_type: float
+  description: Balance before must be a numeric value.
+
+- name: balance_after_float
+  type: type_check
+  field: balance_after
+  severity: error
+  expected_type: float
+  description: Balance after must be a numeric value.
+
+- name: txn_date_format
+  type: type_check
+  field: txn_date
+  severity: error
+  expected_type: date
+  description: Transaction date must be a valid ISO 8601 date (YYYY-MM-DD).
+
+- name: is_flagged_boolean
+  type: type_check
+  field: is_flagged
+  severity: warning
+  expected_type: boolean
+  description: is_flagged must be a boolean value (true/false).
+
+# ── regex ────────────────────────────────────────────────────────────────────
+
+- name: txn_id_format
+  type: regex
+  field: txn_id
+  severity: error
+  pattern: "^TXN-\\d{4}$"
+  description: Transaction ID must follow the pattern TXN-NNNN (e.g. TXN-0001).
+
+- name: account_id_format
+  type: regex
+  field: account_id
+  severity: warning
+  pattern: "^ACC-\\d{3}$"
+  description: Account ID should follow the pattern ACC-NNN (e.g. ACC-001).
+
+- name: currency_code_format
+  type: regex
+  field: currency
+  severity: error
+  pattern: "^[A-Z]{3}$"
+  description: Currency must be a 3-letter ISO 4217 code (e.g. USD, EUR, GBP).
+
+- name: txn_type_valid
+  type: regex
+  field: txn_type
+  severity: error
+  pattern: "^(credit|debit|transfer)$"
+  description: Transaction type must be one of credit, debit, or transfer.
+
+# ── numeric_range ────────────────────────────────────────────────────────────
+
+- name: amount_positive
+  type: numeric_range
+  field: amount
+  severity: error
+  min: 0.01
+  description: Transaction amount must be greater than zero.
+
+- name: large_transaction_flag
+  type: numeric_range
+  field: amount
+  severity: warning
+  max: 10000
+  description: Transactions above 10,000 should be reviewed for compliance.
+
+- name: balance_after_non_negative
+  type: numeric_range
+  field: balance_after
+  severity: warning
+  min: 0
+  description: Balance after transaction should not be negative (overdraft check).
+
+# ── uniqueness ───────────────────────────────────────────────────────────────
+
+- name: txn_id_unique
+  type: uniqueness
+  field: txn_id
+  severity: error
+  description: Transaction ID must be unique across all records.
+
+# ── cross_field ──────────────────────────────────────────────────────────────
+
+- name: balance_after_lte_balance_before_for_debit
+  type: cross_field
+  severity: info
+  field_a: balance_after
+  field_b: balance_before
+  operator: "<="
+  description: >
+    Informational check — for any transaction, balance_after should be
+    <= balance_before + amount. This cross-field check uses balance_after <= balance_before
+    as a loose proxy to flag credits that unexpectedly reduce the balance.

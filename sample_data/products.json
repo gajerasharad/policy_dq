@@ -1,0 +1,73 @@
+[
+  {
+    "product_id": "P001",
+    "name": "Wireless Keyboard",
+    "price": 49.99,
+    "category": "Electronics",
+    "stock_quantity": 150,
+    "sku": "WK-BLK-001",
+    "created_date": "2023-01-15"
+  },
+  {
+    "product_id": "P002",
+    "name": "Ergonomic Mouse",
+    "price": 34.95,
+    "category": "Electronics",
+    "stock_quantity": 200,
+    "sku": "EM-GRY-002",
+    "created_date": "2023-02-20"
+  },
+  {
+    "product_id": "P003",
+    "name": "USB-C Hub",
+    "price": -12.00,
+    "category": "Electronics",
+    "stock_quantity": 75,
+    "sku": "UC-HUB-003",
+    "created_date": "2023-03-10"
+  },
+  {
+    "product_id": "P004",
+    "name": "Standing Desk Mat",
+    "price": 89.00,
+    "category": "Office Furniture",
+    "stock_quantity": "forty",
+    "sku": "SD-MAT-004",
+    "created_date": "2023-04-05"
+  },
+  {
+    "product_id": "P005",
+    "name": "",
+    "price": 19.99,
+    "category": "Accessories",
+    "stock_quantity": 500,
+    "sku": "AC-CBL-005",
+    "created_date": "2023-05-18"
+  },
+  {
+    "product_id": "P006",
+    "name": "Monitor Arm",
+    "price": 129.00,
+    "category": "Office Furniture",
+    "stock_quantity": 60,
+    "sku": "WK-BLK-001",
+    "created_date": "2023-06-22"
+  },
+  {
+    "product_id": "P007",
+    "name": "Laptop Stand",
+    "price": 55.50,
+    "category": "Accessories",
+    "stock_quantity": 120,
+    "sku": "LS-SLV-007",
+    "created_date": "not-a-date"
+  },
+  {
+    "product_id": "P008",
+    "name": "Noise-Cancelling Headphones",
+    "price": 249.99,
+    "category": "Electronics",
+    "stock_quantity": 30,
+    "created_date": "2023-08-30"
+  }
+]

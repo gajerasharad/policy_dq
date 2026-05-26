@@ -1,0 +1,122 @@
+[
+  {
+    "customer_id": "CUST-101",
+    "first_name": "Alice",
+    "last_name": "Johnson",
+    "email": "alice.johnson@example.com",
+    "phone": "+1-555-0101",
+    "country_code": "US",
+    "postcode": "10001",
+    "date_of_birth": "1990-03-15",
+    "account_status": "active",
+    "credit_limit": 5000.00
+  },
+  {
+    "customer_id": "CUST-102",
+    "first_name": "Bob",
+    "last_name": "Smith",
+    "email": "bob.smith@example.com",
+    "phone": "+1-555-0102",
+    "country_code": "US",
+    "postcode": "90210",
+    "date_of_birth": "1985-07-22",
+    "account_status": "active",
+    "credit_limit": 3000.00
+  },
+  {
+    "customer_id": "CUST-103",
+    "first_name": "Carol",
+    "last_name": "White",
+    "email": "not-an-email",
+    "phone": "+44-20-7946-0958",
+    "country_code": "GB",
+    "postcode": "SW1A 1AA",
+    "date_of_birth": "1978-11-05",
+    "account_status": "active",
+    "credit_limit": 7500.00
+  },
+  {
+    "customer_id": "CUST-104",
+    "first_name": "David",
+    "last_name": "Lee",
+    "email": "david.lee@example.com",
+    "phone": "not-a-phone",
+    "country_code": "US",
+    "postcode": "60601",
+    "date_of_birth": "1992-04-30",
+    "account_status": "active",
+    "credit_limit": 2500.00
+  },
+  {
+    "customer_id": "CUST-105",
+    "first_name": "",
+    "last_name": "Martinez",
+    "email": "eve.martinez@example.com",
+    "phone": "+1-555-0105",
+    "country_code": "US",
+    "postcode": "77001",
+    "date_of_birth": "1995-09-18",
+    "account_status": "suspended",
+    "credit_limit": 1000.00
+  },
+  {
+    "customer_id": "CUST-106",
+    "first_name": "Frank",
+    "last_name": "Brown",
+    "email": "frank.brown@example.com",
+    "phone": "+1-555-0106",
+    "country_code": "XX",
+    "postcode": "30301",
+    "date_of_birth": "1970-12-01",
+    "account_status": "inactive",
+    "credit_limit": 10000.00
+  },
+  {
+    "customer_id": "CUST-107",
+    "first_name": "Grace",
+    "last_name": "Kim",
+    "email": "grace.kim@example.com",
+    "phone": "+82-2-555-0107",
+    "country_code": "KR",
+    "postcode": "04524",
+    "date_of_birth": "2010-06-14",
+    "account_status": "active",
+    "credit_limit": 500.00
+  },
+  {
+    "customer_id": "CUST-101",
+    "first_name": "Henry",
+    "last_name": "Duplicate",
+    "email": "henry.dup@example.com",
+    "phone": "+1-555-0108",
+    "country_code": "US",
+    "postcode": "98101",
+    "date_of_birth": "1988-02-28",
+    "account_status": "active",
+    "credit_limit": 4000.00
+  },
+  {
+    "customer_id": "CUST-109",
+    "first_name": "Ingrid",
+    "last_name": "Svensson",
+    "email": "ingrid@example.com",
+    "phone": "+46-8-555-0109",
+    "country_code": "SE",
+    "postcode": "11122",
+    "date_of_birth": "1983-08-09",
+    "account_status": "active",
+    "credit_limit": -500.00
+  },
+  {
+    "customer_id": "CUST-110",
+    "first_name": "James",
+    "last_name": "Okafor",
+    "email": "james.okafor@example.com",
+    "phone": "+234-1-555-0110",
+    "country_code": "NG",
+    "postcode": "100001",
+    "date_of_birth": "not-a-date",
+    "account_status": "active",
+    "credit_limit": 6000.00
+  }
+]

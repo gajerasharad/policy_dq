@@ -1,0 +1,13 @@
+id,name,email,age,department,salary,start_date,status
+1,Alice Johnson,alice.johnson@acme.com,34,Engineering,95000,2019-03-15,active
+2,Bob Smith,bob.smith@acme.com,28,Marketing,62000,2021-07-01,active
+3,Carol White,carol.white@acme.com,45,Engineering,112000,2015-11-20,active
+4,David Lee,not-an-email,29,Sales,58000,2022-01-10,active
+5,Eve Martinez,eve.martinez@acme.com,-5,HR,54000,2020-06-30,active
+6,Frank Brown,frank.brown@acme.com,52,Finance,88000,2010-04-05,inactive
+7,,ghost@acme.com,31,Engineering,75000,2023-02-14,active
+8,Hannah Kim,hannah.kim@acme.com,27,Marketing,61000,2021-07-01,active
+1,Ivan Petrov,ivan.petrov@acme.com,38,Engineering,99000,2018-09-01,active
+10,Jane Doe,jane.doe@acme.com,999,Sales,,2023-08-22,active
+11,Karl Müller,karl@acme.com,41,Finance,102000,not-a-date,active
+12,Laura Chen,laura.chen@acme.com,33,HR,57000,2022-05-17,
