@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Update README on Demand",
+  "description": "Manually triggered hook that scans the codebase and rewrites README.md to reflect the current state of the project",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Scan the entire codebase and update README.md to accurately reflect the current state of the project. Do the following:\n1. Read the existing README.md to understand its current structure\n2. Explore the project layout — check src/, tests/, sample_data/, sample_rules/, pyproject.toml, and any config files\n3. Review the CLI entrypoint (cli.py) for available commands and options\n4. Review models.py for key data structures\n5. Check parsers/, validators/, reporters/, and rules/ for supported capabilities\n6. Update README.md sections including: project overview, installation, usage (CLI and Python API), supported inputs, rule sources, output formats, and configuration\n7. Preserve any manually written sections (e.g. contributing, license) unless they are clearly outdated\nOnly update what has changed or is missing — do not rewrite sections that are still accurate."
+  }
+}

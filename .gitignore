@@ -213,8 +213,6 @@ $RECYCLE.BIN/
 # Secrets and credentials
 .env
 
-# Kiro context
-.kiro/
 
 # Test outputs
 test_output/

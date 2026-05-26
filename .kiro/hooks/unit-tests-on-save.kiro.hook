@@ -1,0 +1,19 @@
+{
+  "enabled": false,
+  "name": "Run Unit Tests on Save",
+  "description": "Runs pytest unit tests automatically when files under src/ or tests/unit/ are saved, providing a fast feedback loop for safer refactoring and maintaining validation logic quality.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/**/*.py",
+      "tests/unit/**/*.py"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "uv run pytest"
+  },
+  "workspaceFolderName": "policy_dq",
+  "shortName": "unit-tests-on-save"
+}

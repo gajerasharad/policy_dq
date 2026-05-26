@@ -1,0 +1,19 @@
+{
+  "enabled": true,
+  "name": "Ruff Lint & Format on Save",
+  "description": "Runs ruff check and ruff format --check on Python files when they are saved, providing immediate feedback on lint and formatting issues",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "uv run ruff check . && uv run ruff format --check .",
+    "timeout": 0
+  },
+  "workspaceFolderName": "policy_dq",
+  "shortName": "ruff-lint-format-on-save"
+}
